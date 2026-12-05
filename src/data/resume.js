@@ -30,13 +30,29 @@ export const experience = [
   },
 ]
 
+// Full certificate list — mirrors the certificate gallery in
+// certificates.js and the generated resume PDF (all verified from the
+// original documents in the owner's Google Drive folder).
 export const certifications = [
-  { name: 'AZ-900 — Microsoft Azure Fundamentals', icon: 'azure', material: null },
-  { name: 'DP-700 (Prep) — Microsoft Fabric Data Engineer Associate', icon: null, material: 'dataset' },
-  { name: 'Associate Data Engineer in SQL', icon: null, material: 'database' },
-  { name: 'Introduction to Snowflake SQL', icon: 'snowflake', material: null },
-  { name: 'Introduction to AI Agents', icon: 'claude', material: null },
-  { name: 'Database Design', icon: null, material: 'schema' },
+  { name: 'Data Engineer', issuer: 'DataCamp', date: 'Nov 2026' },
+  { name: 'Associate Data Engineer', issuer: 'DataCamp', date: 'Nov 2026' },
+  { name: 'Associate Data Engineer in SQL', issuer: 'DataCamp', date: 'Mar 2026' },
+  { name: 'AZ-900: Microsoft Azure Fundamentals', issuer: 'Udemy', date: 'Jan 2026', icon: 'azure' },
+  { name: 'DP-700 prep: Fabric Data Engineer Associate', issuer: 'Udemy', date: 'Jan 2026', material: 'dataset' },
+  { name: 'Intermediate SQL', issuer: 'DataCamp', date: 'Feb 2026', material: 'database' },
+  { name: 'Introduction to Relational Databases in SQL', issuer: 'DataCamp', date: 'Mar 2026', material: 'table' },
+  { name: 'PostgreSQL Summary Stats and Window Functions', issuer: 'DataCamp', date: 'Jun 2026', material: 'functions' },
+  { name: 'Introduction to Snowflake SQL', issuer: 'DataCamp', date: 'Mar 2026', icon: 'snowflake' },
+  { name: 'Database Design', issuer: 'DataCamp', date: 'Mar 2026', material: 'schema' },
+  { name: 'Understanding Data Engineering', issuer: 'DataCamp', date: 'Feb 2026', material: 'engineering' },
+  { name: 'Data Warehousing Concepts', issuer: 'DataCamp', date: 'Mar 2026', material: 'warehouse' },
+  { name: 'Cleaning Data with PySpark', issuer: 'DataCamp', date: 'Jun 2026', material: 'cleaning_services' },
+  { name: 'Exploratory Data Analysis in Python', issuer: 'DataCamp', date: 'Feb 2026', material: 'query_stats' },
+  { name: 'Understanding Data Visualization', issuer: 'DataCamp', date: 'Mar 2026', material: 'monitoring' },
+  { name: 'Understanding Cloud Computing', issuer: 'DataCamp', date: 'Mar 2026', material: 'cloud' },
+  { name: 'Introduction to AI Agents', issuer: 'DataCamp', date: 'Feb 2026', icon: 'claude' },
+  { name: 'VJal Institute Certificate', issuer: 'VJal Institute', date: '2026', material: 'school' },
+  { name: 'Certificate of Recognition — Syllabi Compliance', issuer: 'Romblon State University', date: '2026', material: 'workspace_premium' },
 ]
 
 // AI-Assisted Development — how Joshua builds software with AI agents day to day.

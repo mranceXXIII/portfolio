@@ -1,10 +1,30 @@
 import { certifications, education } from '../data/resume'
+import { certificates, driveFolder } from '../data/certificates'
 import { DEVICON, SIMPLE } from '../data/profile'
 
 const ICONS = {
   azure: { url: DEVICON('azure'), color: '#0078d4' },
   snowflake: { url: SIMPLE('snowflake', '29b5e8'), color: '#29b5e8' },
   claude: { url: SIMPLE('claude', 'd97757'), color: '#d97757' },
+}
+
+function CertSlide({ cert, dup }) {
+  return (
+    <a
+      className="cert-slide"
+      href={cert.image}
+      target="_blank"
+      rel="noreferrer"
+      title={`${cert.name} — ${cert.issuer} (${cert.date}). Click to view full size.`}
+      key={`${cert.name}${dup ? '-dup' : ''}`}
+    >
+      <img
+        src={cert.image}
+        alt={`${cert.name} certificate from ${cert.issuer}`}
+        loading="lazy"
+      />
+    </a>
+  )
 }
 
 export default function Credentials() {
@@ -31,10 +51,16 @@ export default function Credentials() {
                         style={{ color: 'var(--accent)' }}
                         aria-hidden="true"
                       >
-                        {cert.material}
+                        {cert.material ?? 'workspace_premium'}
                       </span>
                     )}
-                    <span>{cert.name}</span>
+                    <span>
+                      {cert.name}
+                      <span className="cert-issuer">
+                        {cert.issuer}
+                        {cert.date ? ` · ${cert.date}` : ''}
+                      </span>
+                    </span>
                   </div>
                 )
               })}
@@ -60,6 +86,35 @@ export default function Credentials() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="cert-marquee-wrap">
+          <h3 className="creds-heading">Certificate gallery</h3>
+          <div className="cert-marquee bleed reveal">
+            <div
+              className="cert-track"
+              style={{ animationDuration: `${certificates.length * 6.5}s` }}
+            >
+              <div className="cert-group">
+                {certificates.map((cert) => (
+                  <CertSlide cert={cert} key={cert.name} />
+                ))}
+              </div>
+              <div className="cert-group" aria-hidden="true">
+                {certificates.map((cert) => (
+                  <CertSlide cert={cert} dup />
+                ))}
+              </div>
+            </div>
+          </div>
+          <p className="cert-note">
+            Scroll pauses on hover — click any certificate to view it full size,
+            or browse the{' '}
+            <a href={driveFolder} target="_blank" rel="noreferrer">
+              original PDFs on Google Drive
+            </a>
+            .
+          </p>
         </div>
       </div>
     </section>
