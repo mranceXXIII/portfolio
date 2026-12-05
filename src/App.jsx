@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import GitHubStats from './components/GitHubStats'
 import Experience from './components/Experience'
+import AIDevelopment from './components/AIDevelopment'
 import TechStack from './components/TechStack'
 import Projects from './components/Projects'
 import Credentials from './components/Credentials'
@@ -18,6 +19,7 @@ export default function App() {
         <Hero />
         <GitHubStats />
         <Experience />
+        <AIDevelopment />
         <TechStack />
         <Projects />
         <Credentials />

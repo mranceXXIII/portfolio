@@ -3,10 +3,20 @@ import { projects } from '../data/projects'
 
 const TABS = [
   { id: 'original', label: 'Original Projects' },
+  { id: 'private', label: 'Private & Local' },
+  { id: 'oss', label: 'Open Source' },
   { id: 'other', label: 'Data & IT Work' },
   { id: 'fork', label: 'Forks & Community' },
   { id: 'all', label: 'All' },
 ]
+
+const ORIGIN_ICON = {
+  original: 'deployed_code',
+  private: 'lock',
+  oss: 'public',
+  other: 'deployed_code',
+  fork: 'call_split',
+}
 
 function TechChip({ tech }) {
   return (
@@ -35,8 +45,9 @@ export default function Projects() {
       <div className="container">
         <h2 className="section-title">Projects</h2>
         <p className="section-sub">
-          Everything public on my GitHub — original builds first, then forks
-          from the AI-agent ecosystem I work in.
+          Original builds, private repos and open-source contributions —
+          AI-agent tooling first, then data engineering and the ecosystem I
+          work in.
         </p>
         <div className="project-tabs">
           {TABS.map((t) => (
@@ -57,7 +68,7 @@ export default function Projects() {
             >
               <div className="card-head">
                 <span className="material-symbols-outlined" aria-hidden="true">
-                  {project.origin === 'fork' ? 'call_split' : 'deployed_code'}
+                  {ORIGIN_ICON[project.origin] ?? 'deployed_code'}
                 </span>
                 <h3>{project.name}</h3>
               </div>
@@ -93,7 +104,9 @@ export default function Projects() {
                     {project.homepage ? 'Visit site' : 'View on GitHub'} →
                   </a>
                 ) : (
-                  <span className="card-link muted">Internal project</span>
+                  <span className="card-link muted">
+                    {project.origin === 'private' ? 'Private project' : 'Internal project'}
+                  </span>
                 )}
               </div>
             </article>

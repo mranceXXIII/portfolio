@@ -10,6 +10,7 @@ export default function Navbar() {
         <ul className="nav-links">
           <li><a href="#stats">About</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#ai-development">AI-Assisted Dev</a></li>
           <li><a href="#tech">Tech Stack</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#credentials">Credentials</a></li>

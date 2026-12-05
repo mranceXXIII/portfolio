@@ -40,7 +40,7 @@ export const projects = [
     name: 'RSU School Management System — Backend',
     url: 'https://github.com/mranceXXIII/RSUSchoolManagementSystem-Backend',
     description:
-      'Express + Prisma backend powering the RSU School Management System, backed by PostgreSQL.',
+      'Express + Prisma + PostgreSQL backend powering the RSU School Management System — the API layer of a full-stack school platform developed privately (AI-prompt-driven, modular PHP/JS front end).',
     tech: [
       { name: 'Node.js', icon: icon('nodejs') },
       { name: 'Express', icon: icon('express') },
@@ -117,6 +117,137 @@ export const projects = [
     topics: ['databricks', 'data-engineering'],
     featured: false,
     origin: 'original',
+  },
+  // ── Private & local projects ─────────────────────────────────────────
+  {
+    name: 'AI Office HQ',
+    description:
+      'Multi-agent AI organization in an interactive 3D isometric office — 18 specialized agents with a FastAPI runtime (JWT auth, RBAC, 24+ tables, WebSocket hub), React 19 + Three.js control center, Obsidian memory adapter and 10 registry-driven connectors behind a Fernet credential vault.',
+    tech: [
+      { name: 'FastAPI', icon: SIMPLE('fastapi', '009688') },
+      { name: 'Python', icon: icon('python') },
+      { name: 'React 19', icon: icon('react') },
+      { name: 'Three.js', icon: icon('threejs') },
+      { name: 'TypeScript', icon: icon('typescript') },
+    ],
+    language: 'Python',
+    langColor: '#3776ab',
+    topics: ['multi-agent', 'ai-agents', 'fastapi', 'threejs', 'autonomy'],
+    featured: true,
+    origin: 'private',
+  },
+  {
+    name: 'Wallu Budget',
+    description:
+      'Cross-platform personal finance app (Expo / React Native) with local-first SQLite persistence — versioned migrations, parameterized repository layer and an integer minor-unit money model; also ships as a PHP web edition with analytics, budgets, challenges and receipts.',
+    tech: [
+      { name: 'React Native', icon: icon('react') },
+      { name: 'Expo', icon: SIMPLE('expo', '000020') },
+      { name: 'TypeScript', icon: icon('typescript') },
+      { name: 'SQLite', icon: icon('sqlite') },
+      { name: 'PHP', icon: icon('php') },
+    ],
+    language: 'TypeScript',
+    langColor: '#3178c6',
+    topics: ['expo', 'react-native', 'sqlite', 'finance', 'offline-first'],
+    featured: false,
+    origin: 'private',
+  },
+  {
+    name: 'Resume / Cover Letter Generator',
+    description:
+      'Python document pipeline that builds ATS-optimized resumes and cover letters (Markdown + DOCX + PDF) from a single content source, with an automated verifier for pagination, text extraction and ATS formatting rules.',
+    tech: [
+      { name: 'Python', icon: icon('python') },
+      { name: 'ReportLab', material: 'picture_as_pdf' },
+      { name: 'python-docx', material: 'description' },
+    ],
+    language: 'Python',
+    langColor: '#3776ab',
+    topics: ['python', 'ats', 'document-generation', 'automation'],
+    featured: false,
+    origin: 'private',
+  },
+  {
+    name: 'RSU School Management System — Front End',
+    description:
+      'Role-based front-end and system-design prototype for RSU — dashboards and workflows for Super Admins, teachers, students, offices and organizations, powered by the public Express + Prisma + PostgreSQL backend.',
+    tech: [
+      { name: 'React 19', icon: icon('react') },
+      { name: 'Vite', icon: icon('vitejs') },
+      { name: 'TypeScript', icon: icon('typescript') },
+      { name: 'Tailwind', icon: SIMPLE('tailwindcss', '06b6d4') },
+      { name: 'TanStack Query', icon: SIMPLE('reactquery', 'ff4154') },
+    ],
+    language: 'TypeScript',
+    langColor: '#3178c6',
+    topics: ['react', 'system-design', 'rbac', 'school-management'],
+    featured: true,
+    origin: 'private',
+  },
+  {
+    name: 'School Management System — Modular PHP',
+    description:
+      'Modular school management platform (PHP 8.2+, MySQL, Tailwind) with JWT auth, RBAC and a 25+-entity schema across 8 modules — built through iterative AI prompt specifications (v1 to v3).',
+    tech: [
+      { name: 'PHP', icon: icon('php') },
+      { name: 'MySQL', icon: icon('mysql') },
+      { name: 'Tailwind', icon: SIMPLE('tailwindcss', '06b6d4') },
+      { name: 'Bootstrap', icon: icon('bootstrap') },
+    ],
+    language: 'PHP',
+    langColor: '#4f5d95',
+    topics: ['php', 'mysql', 'jwt', 'rbac', 'modular'],
+    featured: false,
+    origin: 'private',
+  },
+  {
+    name: 'Computer Vision Experiments',
+    description:
+      'MediaPipe hand-gesture detection (palm states, pinch-frame gestures, snapshot capture) and OpenCV camera motion detection in Python.',
+    tech: [
+      { name: 'Python', icon: icon('python') },
+      { name: 'OpenCV', icon: SIMPLE('opencv', '5c3ee8') },
+      { name: 'MediaPipe', material: 'front_hand' },
+    ],
+    language: 'Python',
+    langColor: '#3776ab',
+    topics: ['mediapipe', 'opencv', 'computer-vision'],
+    featured: false,
+    origin: 'private',
+  },
+  {
+    name: 'Data Engineer Certification Practice',
+    description:
+      'Hands-on Data Engineer Associate practice — SQL task sets, query validation scripts and schema design exercises (lending schema) with Python tooling.',
+    tech: [
+      { name: 'SQL', material: 'database' },
+      { name: 'Python', icon: icon('python') },
+      { name: 'Jupyter', icon: icon('jupyter') },
+    ],
+    language: 'Python',
+    langColor: '#3776ab',
+    topics: ['sql', 'certification', 'practice'],
+    featured: false,
+    origin: 'private',
+  },
+  // ── Open-source contributions ────────────────────────────────────────
+  {
+    name: 'VoiceStudio — Open Source',
+    url: 'https://github.com/debpalash/VoiceStudio',
+    description:
+      'Merged contributor on the trending local-first AI voice studio (clone, design, dub, dictate and transcribe in 646 languages) — implemented the Prosody Mirror dubbing feature end to end across backend services, Electron UI and regression tests (PR #2410).',
+    tech: [
+      { name: 'Python', icon: icon('python') },
+      { name: 'Electron', icon: icon('electron') },
+      { name: 'JavaScript', icon: icon('javascript') },
+    ],
+    language: 'Python',
+    langColor: '#3776ab',
+    topics: ['open-source', 'ai-audio', 'dubbing', 'electron', 'local-first'],
+    featured: true,
+    origin: 'oss',
+    homepage: 'https://voicestudio.sh',
   },
   // ── Projects from the resume (not on GitHub) ────────────────────────
   {

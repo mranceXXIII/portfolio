@@ -13,6 +13,7 @@ export const experience = [
       'Administer Microsoft 365, user accounts & access permissions; manage HubSpot CRM, MaintainX, Growatt and Bluehost.',
       'Support Linux, Windows and macOS environments, incl. setup and maintenance of computers, mobile devices and printers.',
       'Develop and maintain ETL/ELT and Change Data Capture (CDC) pipelines that integrate internal systems and improve reporting data flow.',
+      'Practice AI-assisted development daily with Claude Code, OpenCode, Codex CLI, Cursor and Gemini CLI — spec-driven agent governance (AGENTS.md), skills authoring and multi-agent workflows.',
       'Design and operate AI agent workflows for documentation, development assistance, support, email, scheduling and Jira task management.',
       'Serve as junior systems analyst & software developer (Agile SDLC) and as QA tester / Data QA associate validating HubSpot CRM datasets.',
     ],
@@ -37,6 +38,70 @@ export const certifications = [
   { name: 'Introduction to AI Agents', icon: 'claude', material: null },
   { name: 'Database Design', icon: null, material: 'schema' },
 ]
+
+// AI-Assisted Development — how Joshua builds software with AI agents day to day.
+// Evidence: PBIdev, Workflow-Agents, DevTeam, AI Office HQ (private), ECC/agent-spec
+// ecosystem work, and merged VoiceStudio contributions.
+export const aiDevelopment = {
+  intro:
+    'Development workflows where AI agents do the heavy lifting under explicit engineering guardrails — specs, tests, reviews and version control stay human-governed.',
+  capabilities: [
+    {
+      title: 'AI Coding Agents & Harnesses',
+      icon: 'terminal',
+      items: [
+        'Daily driver of Claude Code, OpenCode, Codex CLI, Cursor, Gemini CLI, Cline and GitHub Copilot.',
+        'Harness optimization: agent skills, memory and research-first configuration (ECC ecosystem).',
+        'Token-economy discipline: deterministic tests over agent effort, honest CI simulation.',
+      ],
+    },
+    {
+      title: 'Agent Skills & Plugin Authoring',
+      icon: 'extension',
+      items: [
+        'PBIdev — authored an 11-skill Power BI developer plugin for AI agents, cross-AI compatible (Claude, Codex, Cursor, Gemini CLI, Cline).',
+        'SKILL.md packs covering DAX, data modeling, Power Query, RLS, performance and debugging.',
+        'Workflow-Agents — TypeScript tooling for structured, repeatable agent workflows.',
+      ],
+    },
+    {
+      title: 'Multi-Agent Systems',
+      icon: 'hub',
+      items: [
+        'AI Office HQ — an 18-agent AI organization with task runtime, agent-to-agent messaging and approval-gated collaboration.',
+        'Per-agent autonomy gates, office-life behavior engine and WebSocket-live agent state.',
+        'DevTeam — PowerShell developer-team orchestration for multi-agent builds.',
+      ],
+    },
+    {
+      title: 'LLM Integration',
+      icon: 'auto_awesome',
+      items: [
+        'Multi-provider gateways: OpenRouter, NVIDIA NIM, OpenAI, Anthropic, Google Gemini and Ollama (local inference).',
+        'Per-agent model + API-key configuration, reasoning passthrough and Fernet credential vaulting.',
+        'Obsidian memory adapter (FTS index, approved-folder writes) and 10 registry-driven connectors.',
+      ],
+    },
+    {
+      title: 'Spec-Driven Development',
+      icon: 'rule',
+      items: [
+        'AGENTS.md / CLAUDE.md constitutions: merge protocols, parity rules and change discipline.',
+        'agent-spec — tool-agnostic behavioral specification for how AI coding agents discover instructions and report work.',
+        'Fail-before/pass-after regression tests, docs-sync in the same PR, changelog fragments per change.',
+      ],
+    },
+    {
+      title: 'Open-Source Agent Work',
+      icon: 'public',
+      items: [
+        'VoiceStudio (trending local-first AI voice studio) — merged contributor; built the Prosody Mirror dubbing feature (PR #2410).',
+        'Worked under strict agent governance: cross-platform parity, 21-locale i18n checks and review-first merge protocol.',
+        'Active in the AI-agent ecosystem — ECC, skales, ruflo, impeccable and agent-spec forks in daily use.',
+      ],
+    },
+  ],
+}
 
 export const education = {
   degree: 'Bachelor of Science in Information Technology',

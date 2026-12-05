@@ -208,6 +208,32 @@ section { scroll-margin-top: 84px; }
 }
 
 /* ── Credentials ────────────────────────────────────── */
+/* ── AI-Assisted Development ────────────────────────── */
+.ai-grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+.ai-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.ai-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+.ai-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ai-card-head .material-symbols-outlined { color: var(--accent); font-size: 22px; }
+.ai-card-head h3 { font-size: 0.98rem; font-weight: 700; }
+.ai-card-items { list-style: none; display: grid; gap: 8px; }
+.ai-card-items li {
+  position: relative; padding-left: 18px;
+  font-size: 0.86rem; color: var(--muted); line-height: 1.5;
+}
+.ai-card-items li::before {
+  content: ''; position: absolute; left: 0; top: 8px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); opacity: 0.55;
+}
+
 .creds-grid { display: grid; gap: 40px; grid-template-columns: 1.1fr 0.9fr; }
 .creds-heading { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px; }
 .cert-list { display: grid; gap: 10px; }
