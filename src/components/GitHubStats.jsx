@@ -51,6 +51,7 @@ export default function GitHubStats() {
   return (
     <section className="section" id="stats">
       <div className="container">
+        <p className="eyebrow">Who I am</p>
         <h2 className="section-title">About</h2>
         <p className="section-sub">
           Full-stack and AI-agent developer shipping real tools — from Power BI

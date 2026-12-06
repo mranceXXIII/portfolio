@@ -4,6 +4,7 @@ export default function Experience() {
   return (
     <section className="section" id="experience">
       <div className="container">
+        <p className="eyebrow">Career</p>
         <h2 className="section-title">Experience</h2>
         <p className="section-sub">
           Where I've applied IT support, automation and data engineering in the

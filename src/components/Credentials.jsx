@@ -49,68 +49,67 @@ function CertSlide({ cert, dup }) {
 
 export default function Credentials() {
   return (
-    <section className="section" id="credentials">
+    <section className="section band" id="credentials">
       <div className="container">
+        <p className="eyebrow">Credentials</p>
         <h2 className="section-title">Certifications & Education</h2>
         <p className="section-sub">
-          Formal credentials backing the hands-on work.
+          Formal credentials backing the hands-on work — verified from the
+          original documents.
         </p>
-        <div className="creds-grid">
-          <div>
-            <h3 className="creds-heading">Certifications</h3>
-            <div className="cert-list reveal">
-              {certifications.map((cert) => {
-                const icon = cert.icon ? ICONS[cert.icon] : null
-                return (
-                  <div className="cert-card" key={cert.name}>
-                    {icon ? (
-                      <img src={icon.url} alt="" loading="lazy" />
-                    ) : (
-                      <span
-                        className="material-symbols-outlined"
-                        style={{ color: 'var(--accent)' }}
-                        aria-hidden="true"
-                      >
-                        {cert.material ?? 'workspace_premium'}
-                      </span>
-                    )}
-                    <span>
-                      {cert.name}
-                      <span className="cert-issuer">
-                        {cert.issuer}
-                        {cert.date ? ` · ${cert.date}` : ''}
-                      </span>
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-          <div>
-            <h3 className="creds-heading">Education</h3>
-            <div className="edu-card reveal">
-              <span className="material-symbols-outlined edu-icon" aria-hidden="true">
-                school
-              </span>
-              <h4>{education.degree}</h4>
-              <p className="edu-school">
-                {education.school} · {education.period}
-              </p>
-              <p className="edu-distinction">🎓 {education.distinction}</p>
-              <div className="card-topics">
-                {education.coursework.map((c) => (
-                  <span className="topic-pill" key={c}>
-                    {c}
+
+        <div className="certs-grid reveal">
+          {certifications.map((cert) => {
+            const icon = cert.icon ? ICONS[cert.icon] : null
+            return (
+              <div className="cert-card" key={cert.name}>
+                {icon ? (
+                  <img src={icon.url} alt="" loading="lazy" />
+                ) : (
+                  <span
+                    className="material-symbols-outlined"
+                    style={{ color: 'var(--accent)' }}
+                    aria-hidden="true"
+                  >
+                    {cert.material ?? 'workspace_premium'}
                   </span>
-                ))}
+                )}
+                <span>
+                  {cert.name}
+                  <span className="cert-issuer">
+                    {cert.issuer}
+                    {cert.date ? ` · ${cert.date}` : ''}
+                  </span>
+                </span>
               </div>
-            </div>
+            )
+          })}
+        </div>
+
+        <div className="edu-band reveal">
+          <span className="material-symbols-outlined edu-icon" aria-hidden="true">
+            school
+          </span>
+          <div className="edu-info">
+            <h4>{education.degree}</h4>
+            <p className="edu-school">
+              {education.school} · {education.period}
+            </p>
+            <p className="edu-distinction">🎓 {education.distinction}</p>
+          </div>
+          <div className="edu-coursework">
+            <span className="edu-label">Relevant coursework</span>
+            {education.coursework.map((c) => (
+              <span className="topic-pill" key={c}>
+                {c}
+              </span>
+            ))}
           </div>
         </div>
 
         <div className="cert-marquee-wrap">
           <h3 className="creds-heading">Certificate gallery</h3>
-          <div className="cert-marquee bleed reveal">
+          <div className="cert-marquee reveal">
             <div
               className="cert-track"
               style={{ animationDuration: `${certificates.length * 6.5}s` }}

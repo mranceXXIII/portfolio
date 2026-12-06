@@ -59,7 +59,7 @@ function TechRow({ group }) {
   return (
     <div className="tech-category">
       <h3>{group.category}</h3>
-      <div className="tech-marquee bleed">
+      <div className="tech-marquee">
         <div
           className="tech-track"
           style={{ animationDuration: `${Math.max(18, group.items.length * 3.2)}s` }}
@@ -84,6 +84,7 @@ export default function TechStack() {
   return (
     <section className="section" id="tech">
       <div className="container">
+        <p className="eyebrow">Toolbox</p>
         <h2 className="section-title">Tech Stack</h2>
         <p className="section-sub">
           The tools I use across IT, automation, data engineering and
