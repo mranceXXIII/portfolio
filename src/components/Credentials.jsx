@@ -23,7 +23,6 @@ function CertSlide({ cert, dup }) {
       target="_blank"
       rel="noreferrer"
       title={`${cert.name} — ${cert.issuer} (${cert.date}). Click to view full size.`}
-      key={`${cert.name}${dup ? '-dup' : ''}`}
       onMouseLeave={() => setTapped(false)}
       onTouchStart={(e) => {
         if (!tapped) {
@@ -121,7 +120,7 @@ export default function Credentials() {
               </div>
               <div className="cert-group" aria-hidden="true">
                 {certificates.map((cert) => (
-                  <CertSlide cert={cert} dup />
+                  <CertSlide cert={cert} dup key={`${cert.name}-dup`} />
                 ))}
               </div>
             </div>

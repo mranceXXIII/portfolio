@@ -50,8 +50,10 @@ section { scroll-margin-top: 84px; }
 /* Dark-mode: invert hardcoded dark brand glyphs (e.g. simpleicons/github/0f172a) */
 [data-theme='dark'] img[src*='github/0f172a'] { filter: invert(1) brightness(1.15); }
 
-/* Everything aligns to this one horizontal grid — including the marquees */
-.container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 28px); }
+/* Everything aligns to this one horizontal grid — including the marquees.
+   Fluid, not capped: content distributes across the viewport at any width
+   (zoomed-out desktops included) instead of bunching into a center strip. */
+.container { margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
 
 /* ── Navbar ─────────────────────────────────────────── */
 .navbar {
@@ -207,7 +209,7 @@ section { scroll-margin-top: 84px; }
 .section-sub { color: var(--muted); margin-bottom: clamp(24px, 4vw, 44px); max-width: 720px; }
 
 /* ── Stats ──────────────────────────────────────────── */
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 16px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 16px; max-width: 1500px; }
 .stat-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 22px;
@@ -219,7 +221,7 @@ section { scroll-margin-top: 84px; }
 .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
 /* ── Experience timeline ────────────────────────────── */
-.timeline { display: flex; flex-direction: column; gap: 24px; position: relative; padding-left: 28px; }
+.timeline { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(680px, 100%), 1fr)); gap: 24px; position: relative; padding-left: 28px; }
 .timeline::before {
   content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
   width: 2px; background: var(--border);
@@ -251,6 +253,7 @@ section { scroll-margin-top: 84px; }
 .job-highlights li {
   position: relative; padding-left: 22px;
   font-size: 0.9rem; color: var(--muted);
+  max-width: 120ch;
 }
 .job-highlights li::before {
   content: '\25B8'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
@@ -309,7 +312,7 @@ section { scroll-margin-top: 84px; }
 }
 .edu-band:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 .edu-icon { font-size: 34px; color: var(--accent); }
-.edu-info { flex: 1; min-width: 240px; }
+.edu-info { flex: 1; min-width: 240px; max-width: 1100px; }
 .edu-band h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
 .edu-school { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
 .edu-distinction { color: var(--accent); font-weight: 600; font-size: 0.86rem; margin-top: 6px; }

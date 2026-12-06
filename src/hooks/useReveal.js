@@ -9,7 +9,6 @@ export default function useReveal() {
 
   useEffect(() => {
     const root = rootRef.current ?? document
-    const elements = root.querySelectorAll('.reveal')
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -21,8 +20,17 @@ export default function useReveal() {
       },
       { threshold: 0.12 },
     )
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    // Re-scan when the DOM changes so content added after mount (e.g. live
+    // GitHub project cards) is observed too — observing twice is a no-op.
+    const scan = () =>
+      root.querySelectorAll('.reveal:not(.visible)').forEach((el) => observer.observe(el))
+    scan()
+    const mutations = new MutationObserver(scan)
+    mutations.observe(root, { childList: true, subtree: true })
+    return () => {
+      observer.disconnect()
+      mutations.disconnect()
+    }
   }, [])
 
   return rootRef
