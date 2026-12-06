@@ -387,7 +387,8 @@ section { scroll-margin-top: 84px; }
 .cert-note a:hover { text-decoration: underline; }
 
 /* ── Tech stack — marquee aligned to the content grid ── */
-.tech-grid { display: grid; gap: 30px 20px; grid-template-columns: 1fr; }
+.tech-grid { display: grid; gap: 30px 20px; grid-template-columns: minmax(0, 1fr); }
+.tech-category { min-width: 0; }
 .tech-category h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px; }
 .tech-marquee {
   overflow: hidden;
