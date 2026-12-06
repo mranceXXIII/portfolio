@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { certifications, education } from '../data/resume'
 import { certificates, driveFolder } from '../data/certificates'
 import { DEVICON, SIMPLE } from '../data/profile'
@@ -8,21 +9,40 @@ const ICONS = {
   claude: { url: SIMPLE('claude', 'd97757'), color: '#d97757' },
 }
 
+/**
+ * Certificate slide. The caption is anchored INSIDE the slide (bottom
+ * overlay) — shown on mouse hover and on first tap for touch screens;
+ * a second tap opens the certificate full size.
+ */
 function CertSlide({ cert, dup }) {
+  const [tapped, setTapped] = useState(false)
   return (
     <a
-      className="cert-slide"
+      className={`cert-slide ${tapped ? 'reveal-info' : ''}`}
       href={cert.image}
       target="_blank"
       rel="noreferrer"
       title={`${cert.name} — ${cert.issuer} (${cert.date}). Click to view full size.`}
       key={`${cert.name}${dup ? '-dup' : ''}`}
+      onMouseLeave={() => setTapped(false)}
+      onTouchStart={(e) => {
+        if (!tapped) {
+          e.preventDefault()
+          setTapped(true)
+        }
+      }}
     >
       <img
         src={cert.image}
         alt={`${cert.name} certificate from ${cert.issuer}`}
         loading="lazy"
       />
+      <span className="cert-cap" aria-hidden={!tapped}>
+        <strong>{cert.name}</strong>
+        <span>
+          {cert.issuer} · {cert.date}
+        </span>
+      </span>
     </a>
   )
 }

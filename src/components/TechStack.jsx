@@ -2,18 +2,22 @@ import { useState } from 'react'
 import { techCategories } from '../data/techStack'
 
 /**
- * Tech tile. All hover feedback happens ON the tile (lift + brand glow);
- * the name/blurb details render in the row's caption strip below the
- * marquee, so nothing ever floats outside the layout or overlaps.
+ * Tech tile. The hover/tap info overlay lives INSIDE the tile — it starts
+ * exactly where the icon is and never renders outside the layout, so it
+ * works at any size, in any orientation, with mouse hover or touch tap.
  */
-function TechTile({ item, onHover, onLeave }) {
+function TechTile({ item, active, onEnter, onLeave, onTap }) {
   return (
     <div
-      className="tech-item"
+      className={`tech-item ${active ? 'reveal-info' : ''}`}
       style={{ '--glow': item.color }}
-      onMouseEnter={() => onHover(item)}
-      onMouseLeave={onLeave}
-      onTouchStart={() => onHover(item)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') onEnter()
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') onLeave()
+      }}
+      onTouchStart={() => onTap(item)}
     >
       {item.type === 'image' ? (
         <img src={item.url} alt={item.name} loading="lazy" />
@@ -27,20 +31,28 @@ function TechTile({ item, onHover, onLeave }) {
         </span>
       )}
       <span className="tech-name">{item.name}</span>
+      <span className="tech-info" aria-hidden={!active}>
+        <span className="tech-info-name">{item.name}</span>
+        <span className="tech-info-blurb">{item.blurb}</span>
+      </span>
     </div>
   )
 }
 
 function TechRow({ group }) {
-  const [active, setActive] = useState(null)
+  const [activeName, setActiveName] = useState(null)
 
   const tiles = (dup) =>
     group.items.map((item) => (
       <TechTile
         item={item}
         key={`${group.category}-${item.name}${dup ? '-dup' : ''}`}
-        onHover={setActive}
-        onLeave={() => setActive(null)}
+        active={activeName === item.name}
+        onEnter={() => setActiveName(item.name)}
+        onLeave={() => setActiveName(null)}
+        onTap={(it) =>
+          setActiveName((cur) => (cur === it.name ? null : it.name))
+        }
       />
     ))
 
@@ -58,26 +70,15 @@ function TechRow({ group }) {
           </div>
         </div>
       </div>
-      <p className="tech-caption" role="status">
-        {active ? (
-          <>
-            <span className="cap-name">{active.name}</span>
-            <span className="cap-dot" aria-hidden="true" />
-            <span>{active.blurb}</span>
-          </>
-        ) : (
-          <span>Hover an icon for details</span>
-        )}
-      </p>
     </div>
   )
 }
 
 /**
  * Tech stack rows rendered as infinite right-to-left marquees.
- * Hovering a row pauses the drift; individual icons lift and glow in
- * their brand color, and their details appear in the caption strip
- * below the row (contained — no floating tooltips, no overlap).
+ * Hovering (mouse) or tapping (touch) an icon pauses the row and reveals
+ * the tool's details in an overlay anchored on the tile itself — packed
+ * inside the layout for desktop, landscape and mobile alike.
  */
 export default function TechStack() {
   return (
@@ -86,8 +87,8 @@ export default function TechStack() {
         <h2 className="section-title">Tech Stack</h2>
         <p className="section-sub">
           The tools I use across IT, automation, data engineering and
-          development — drifting right to left, hover to pause and inspect any
-          icon.
+          development — drifting right to left. Hover or tap any icon to see
+          what it does for me.
         </p>
         <div className="tech-grid reveal">
           {techCategories.map((group) => (
