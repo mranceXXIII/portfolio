@@ -4,7 +4,7 @@ export default function AIDevelopment() {
   return (
     <section className="section band" id="ai-development">
       <div className="container">
-        <p className="eyebrow">How I build</p>
+        <p className="eyebrow">03 · Method</p>
         <h2 className="section-title">AI-Assisted Development</h2>
         <p className="section-sub">{aiDevelopment.intro}</p>
         <div className="ai-grid">

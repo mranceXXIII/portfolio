@@ -50,7 +50,7 @@ export default function Credentials() {
   return (
     <section className="section band" id="credentials">
       <div className="container">
-        <p className="eyebrow">Credentials</p>
+        <p className="eyebrow">06 · Credentials</p>
         <h2 className="section-title">Certifications & Education</h2>
         <p className="section-sub">
           Formal credentials backing the hands-on work — verified from the

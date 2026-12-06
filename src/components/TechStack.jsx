@@ -2,21 +2,25 @@ import { useState } from 'react'
 import { techCategories } from '../data/techStack'
 
 /**
- * Tech tile. The hover/tap info overlay lives INSIDE the tile — it starts
- * exactly where the icon is and never renders outside the layout, so it
- * works at any size, in any orientation, with mouse hover or touch tap.
+ * Tech tile. Hover/tap uses the exact same treatment as the certificate
+ * gallery slides: the tile lifts with an accent border and shadow while a
+ * small caption rises over the bottom edge — the icon stays visible.
+ * Keyboard focus mirrors hover; touch taps toggle the caption.
  */
 function TechTile({ item, active, onEnter, onLeave, onTap }) {
   return (
     <div
       className={`tech-item ${active ? 'reveal-info' : ''}`}
-      style={{ '--glow': item.color }}
+      tabIndex={0}
+      aria-label={`${item.name} — ${item.blurb}`}
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse') onEnter()
       }}
       onPointerLeave={(e) => {
         if (e.pointerType === 'mouse') onLeave()
       }}
+      onFocus={onEnter}
+      onBlur={onLeave}
       onTouchStart={() => onTap(item)}
     >
       {item.type === 'image' ? (
@@ -76,20 +80,20 @@ function TechRow({ group }) {
 
 /**
  * Tech stack rows rendered as infinite right-to-left marquees.
- * Hovering (mouse) or tapping (touch) an icon pauses the row and reveals
- * the tool's details in an overlay anchored on the tile itself — packed
- * inside the layout for desktop, landscape and mobile alike.
+ * Hovering (mouse), focusing (keyboard) or tapping (touch) an icon pauses
+ * the row and reveals the tool's details in a caption anchored to the
+ * bottom of the tile — styled identically to the certificate gallery.
  */
 export default function TechStack() {
   return (
     <section className="section" id="tech">
       <div className="container">
-        <p className="eyebrow">Toolbox</p>
+        <p className="eyebrow">04 · Toolbox</p>
         <h2 className="section-title">Tech Stack</h2>
         <p className="section-sub">
           The tools I use across IT, automation, data engineering and
-          development — drifting right to left. Hover or tap any icon to see
-          what it does for me.
+          development — drifting right to left. Hover, tab or tap any icon to
+          see what it does for me.
         </p>
         <div className="tech-grid reveal">
           {techCategories.map((group) => (

@@ -5,13 +5,19 @@ Built with **React + Vite**, deployed on **GitHub Pages**.
 
 ## Features
 
-- Light, minimal theme with Inter typography
-- **Tech-stack icon grid with hover effects** — icons lift, glow in their brand
-  color, and show a tooltip (DevIcon + Simple Icons CDNs, Google Material Symbols
-  for brands no longer hosted)
-- Live GitHub stats (public API, graceful fallback when rate-limited)
+- Warm-paper light / dark console themes with Bricolage Grotesque + JetBrains Mono
+- **GitHub contribution calendar** — the profile heatmap rebuilt in the site's
+  design system, with hover tooltip, streak stats and a graceful fallback
+- Live GitHub stats with count-up animation (public API, graceful fallback
+  when rate-limited)
+- **Tech-stack marquee** with the same hover treatment as the certificate
+  gallery — tiles lift while a caption rises with the tool's name and blurb
+  (DevIcon + Simple Icons CDNs, Google Material Symbols for brands no longer
+  hosted)
+- Scrollspy navbar, scroll-reveal animations, keyboard-friendly hover
+  equivalents, fully responsive
+- SEO + Open Graph/Twitter meta cards, theme-aware browser chrome color
 - Projects split into **Original** and **Forks & Community** tabs with tech chips
-- Scroll-reveal animations, fully responsive
 
 ## Stack
 

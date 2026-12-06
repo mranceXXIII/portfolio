@@ -91,7 +91,7 @@ export default function Projects() {
   return (
     <section className="section" id="projects">
       <div className="container">
-        <p className="eyebrow">Selected work</p>
+        <p className="eyebrow">05 · Selected work</p>
         <h2 className="section-title">Projects</h2>
         <p className="section-sub">
           Original builds, private repos and open-source contributions —

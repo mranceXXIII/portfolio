@@ -28,16 +28,16 @@ export default function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="container footer-inner">
-        <h2>Let's build something.</h2>
+        <p className="eyebrow">Get in touch</p>
+        <h2>Let&rsquo;s build something.</h2>
         <p>
-          Open to opportunities in IT support, automation, data engineering and
-          analytics. Reach me on any of these:
+          Open to opportunities in IT support, automation, data engineering
+          and analytics — the fastest way to reach me is email:
         </p>
+        <a className="footer-email" href={`mailto:${profile.email}`}>
+          {profile.email}
+        </a>
         <div className="contact-row">
-          <a className="icon-link" href={`mailto:${profile.email}`}>
-            <span className="material-symbols-outlined" aria-hidden="true">mail</span>
-            Email
-          </a>
           <a className="icon-link" href={`tel:${profile.phone.replace(/\s/g, '')}`}>
             <span className="material-symbols-outlined" aria-hidden="true">call</span>
             {profile.phone}

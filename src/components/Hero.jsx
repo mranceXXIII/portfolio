@@ -5,32 +5,52 @@ export default function Hero() {
     <header className="hero" id="top">
       <div className="hero-glow" aria-hidden="true" />
       <div className="container">
-        <img className="hero-avatar" src={profile.avatar} alt={`${profile.name} avatar`} />
-        {profile.hireable && (
-          <div className="hero-badge">
-            <span className="dot" />
-            Open to work
-          </div>
-        )}
+        <p className="hero-kicker">
+          <img className="hero-mark" src={profile.avatar} alt="" width="32" height="32" />
+          <span>Portfolio — {new Date().getFullYear()}</span>
+          {profile.hireable && (
+            <span className="hero-badge">
+              <span className="dot" />
+              Open to work
+            </span>
+          )}
+        </p>
         <h1>
-          Hi, I'm <em>{profile.name}</em>
+          Mark Joshua G. <em>Rance</em>
         </h1>
         <p className="title">{profile.title}</p>
-        <div className="hero-roles" aria-label="Roles">
+        <ul className="hero-roles" aria-label="Focus areas">
           {profile.roles.map((role) => (
-            <span className="role-pill" key={role}>
-              {role}
-            </span>
+            <li key={role}>{role}</li>
           ))}
-        </div>
-        <p className="hero-location">
-          <span className="material-symbols-outlined" aria-hidden="true">location_on</span>
-          {profile.location}
-        </p>
+        </ul>
         <p className="tagline">{profile.tagline}</p>
+        <div className="hero-meta">
+          <span className="hero-meta-item">
+            <span className="material-symbols-outlined" aria-hidden="true">
+              location_on
+            </span>
+            {profile.location}
+          </span>
+          <a className="hero-meta-item" href={`mailto:${profile.email}`}>
+            <span className="material-symbols-outlined" aria-hidden="true">
+              mail
+            </span>
+            {profile.email}
+          </a>
+          <span className="hero-meta-item">
+            <span className="material-symbols-outlined" aria-hidden="true">
+              work
+            </span>
+            Nearly 2 years across IT ops &amp; data
+          </span>
+        </div>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#projects">
-            View Projects
+            View projects
+          </a>
+          <a className="btn btn-ghost" href="#contact">
+            Contact
           </a>
           <a
             className="btn btn-ghost"
@@ -40,9 +60,9 @@ export default function Hero() {
           >
             <img
               src="https://cdn.simpleicons.org/github/0f172a"
-              alt="GitHub"
-              width="18"
-              height="18"
+              alt=""
+              width="16"
+              height="16"
             />
             github.com/{profile.handle}
           </a>

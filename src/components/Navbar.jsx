@@ -11,14 +11,66 @@ const LINKS = [
   { href: '#contact', label: 'Contact' },
 ]
 
+// Stable across renders so the scrollspy effect only binds once.
+const SECTION_IDS = LINKS.map((l) => l.href.slice(1))
+
 function currentTheme() {
   if (typeof document === 'undefined') return 'light'
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
+/**
+ * Scrollspy: highlights the nav link of the section currently in view.
+ * A rAF-throttled scroll check picks the last section whose top has
+ * crossed the upper third of the viewport; near the page bottom the last
+ * link (Contact) wins.
+ */
+function useScrollSpy(ids) {
+  const [active, setActive] = useState('')
+
+  useEffect(() => {
+    const sections = ids
+      .map((id) => ({ id, el: document.getElementById(id) }))
+      .filter((s) => s.el)
+    if (sections.length === 0) return undefined
+
+    let ticking = false
+    const update = () => {
+      ticking = false
+      const marker = window.scrollY + window.innerHeight * 0.35
+      let currentId = sections[0].id
+      for (const s of sections) {
+        if (s.el.offsetTop <= marker) currentId = s.id
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      if (atBottom) currentId = sections[sections.length - 1].id
+      setActive(currentId)
+    }
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(update)
+      }
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [ids])
+
+  return active
+}
+
 export default function Navbar() {
   const [theme, setTheme] = useState(currentTheme)
   const [menuOpen, setMenuOpen] = useState(false)
+  const active = useScrollSpy(SECTION_IDS)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -38,7 +90,9 @@ export default function Navbar() {
         <ul className="nav-links">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
+              <a href={l.href} className={active === l.href.slice(1) ? 'active' : ''}>
+                {l.label}
+              </a>
             </li>
           ))}
         </ul>
