@@ -174,15 +174,39 @@ section { scroll-margin-top: 84px; }
     radial-gradient(560px 300px at 88% 4%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%);
 }
 .hero .container { position: relative; text-align: left; }
+/* Copy left, particle portrait right — stacks with the portrait on top
+   for narrow screens and portrait tablets. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.hero-visual { display: grid; place-items: center; }
+/* Portrait stage — the photo lives only as particles; the panel provides
+   the surface so the same canvas works on paper-light and console-dark. */
+.portrait-stage {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--accent) 6%, var(--surface)), var(--surface) 58%);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.portrait-canvas, .portrait-fallback {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+.portrait-fallback { object-fit: cover; }
 .hero-kicker {
   display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
   font-family: var(--mono); font-size: 0.7rem; font-weight: 500;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
   margin-bottom: clamp(24px, 4vw, 40px);
-}
-.hero-mark {
-  width: 32px; height: 32px; border-radius: 9px;
-  border: 1px solid var(--border); background: var(--surface);
 }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
@@ -763,6 +787,9 @@ a.hero-meta-item:hover { color: var(--accent); }
 @media (max-width: 720px), (max-width: 900px) and (orientation: portrait) {
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero-visual { order: -1; } /* portrait leads on narrow screens */
+  .portrait-stage { width: min(64vw, 320px); }
 }
 /* Landscape phones/small tablets: full nav, tightened to fit */
 @media (min-width: 721px) and (max-width: 940px) and (orientation: landscape) {
@@ -789,6 +816,8 @@ a.hero-meta-item:hover { color: var(--accent); }
    layout packs into the viewport — no zooming needed to read anything. */
 @media (max-height: 540px) and (orientation: landscape) {
   .hero { padding: 20px 0 18px; }
+  .hero-grid { gap: 24px; }
+  .portrait-stage { width: min(100%, 300px); }
   .hero-kicker { margin-bottom: 10px; }
   .hero h1 { font-size: clamp(1.5rem, 7vh, 2.4rem); }
   .hero .title { font-size: 0.82rem; margin-top: 6px; }
