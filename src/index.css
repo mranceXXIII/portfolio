@@ -337,12 +337,17 @@ a.hero-meta-item:hover { color: var(--accent); }
   font-family: var(--mono); font-size: 0.66rem; color: var(--muted);
 }
 .gh-legend .gh-cell { width: 10px; height: 10px; }
-.gh-scroll { overflow-x: auto; padding: 2px 6px 8px 2px; }
-.gh-frame { display: grid; grid-template-columns: auto 1fr; gap: 5px 7px; width: max-content; }
+.gh-scroll { overflow-x: auto; padding: 2px 2px 8px; }
+/* Weeks stretch to fill the card: minmax gives each column a square floor
+   (the frame falls back to max-content and scrolls on narrow screens) and
+   splits leftover width evenly at full size, so the calendar runs edge to
+   edge. --gh-weeks keeps the months row locked to the grid — both templates
+   need the same track count for the fr shares to match. */
+.gh-frame { display: grid; grid-template-columns: auto 1fr; gap: 5px 7px; width: 100%; min-width: max-content; }
 .gh-months {
   grid-column: 2;
   display: grid; grid-auto-flow: column;
-  grid-auto-columns: calc(var(--gh-cell) + 3px);
+  grid-template-columns: repeat(var(--gh-weeks, 53), minmax(calc(var(--gh-cell) + 3px), 1fr));
   font-family: var(--mono); font-size: 0.6rem; color: var(--muted);
   white-space: nowrap; overflow: visible;
 }
@@ -355,11 +360,11 @@ a.hero-meta-item:hover { color: var(--accent); }
   grid-column: 2; grid-row: 2;
   display: grid; grid-auto-flow: column;
   grid-template-rows: repeat(7, var(--gh-cell));
-  grid-auto-columns: var(--gh-cell);
+  grid-template-columns: repeat(var(--gh-weeks, 53), minmax(var(--gh-cell), 1fr));
   gap: 3px;
 }
 .gh-cell {
-  width: var(--gh-cell); height: var(--gh-cell);
+  height: var(--gh-cell);
   border-radius: 2.5px;
   background: color-mix(in srgb, var(--border) 62%, var(--bg));
 }

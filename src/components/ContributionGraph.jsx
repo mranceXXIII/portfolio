@@ -177,7 +177,9 @@ export default function ContributionGraph() {
         </div>
 
         <div className="gh-scroll" onScroll={() => setTip(null)}>
-          <div className="gh-frame">
+          {/* --gh-weeks pins both column templates (months + grid) to the
+              same track count so the flexible week columns stay aligned. */}
+          <div className="gh-frame" style={{ '--gh-weeks': model.weeks }}>
             <div className="gh-months" aria-hidden="true">
               {model.months.map((m) => (
                 <span key={`${m.label}-${m.index}`} style={{ gridColumnStart: m.index + 1 }}>

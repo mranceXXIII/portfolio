@@ -2,17 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile'
 
 /**
- * Profile picture rendered as a luminance-mapped particle cloud. The photo
- * is decoded into an offscreen canvas, sampled on a fine grid, and each
- * pixel's brightness decides whether it becomes a dot, how large it renders
- * and how close it sits — brighter pixels burn brighter, shadows dissolve
- * into sparse constellations. Dots sweep in left→right on load, twinkle
- * with individual phase, follow the cursor with brightness-as-depth
- * parallax, and a scan of light passes over the surface every few seconds.
+ * Profile picture rendered as a particle cloud. The photo is decoded into
+ * an offscreen canvas, sampled on a fine grid, and each pixel's tone decides
+ * whether it becomes a dot, how large it renders and how close it sits.
+ * Dots sweep in left→right on load, twinkle with individual phase, follow
+ * the cursor with tone-as-depth parallax, and a scan of light passes over
+ * the surface every few seconds.
  *
- * The particle color is the theme's own ink (dark on warm paper in light
- * mode, luminous on console-dark in dark mode) and re-reads on theme
- * switches. Static single frame under prefers-reduced-motion, paused while
+ * The tone mapping is theme-adaptive so the portrait reads correctly in
+ * both modes — never like a photographic negative. Dark mode draws with
+ * luminous ink, so luminance drives density: bright pixels burn bright
+ * while shadows dissolve into sparse constellations. Light mode draws with
+ * dark ink on warm paper, so the mapping inverts: darkness drives density
+ * and the cloud renders like a print, with bright areas falling away into
+ * the paper. Both variants are prebuilt from one deterministic random
+ * stream, so a theme switch morphs the same constellation into the other
+ * mapping instead of reshuffling it.
+ *
+ * Static single frame under prefers-reduced-motion, paused while
  * off-screen or when the tab is hidden, and falls back to the plain photo
  * if the pixel data can't be read (decode failure / CORS taint).
  */
@@ -30,6 +37,16 @@ const ALPHAS = Array.from(
   (_, L) => ((L + 0.5) / LEVELS).toFixed(3),
 )
 
+/* Deterministic RNG (mulberry32): both theme variants draw the same values
+   per grid cell, so the two clouds stay phase-aligned — switching themes
+   morphs the constellation instead of reshuffling it. */
+const mulberry32 = (seed) => () => {
+  seed = (seed + 0x6d2b79f5) | 0
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+}
+
 export default function ParticlePortrait() {
   const canvasRef = useRef(null)
   const [failed, setFailed] = useState(false)
@@ -40,6 +57,7 @@ export default function ParticlePortrait() {
     const ctx = canvas.getContext('2d')
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    let variants = null // { light, dark } clouds — one per theme's ink
     let dots = null
     let W = 0, H = 0, DPR = 1, SPAN = 0, CX = 0, CY = 0
     let ink = [22, 33, 29]
@@ -61,6 +79,18 @@ export default function ParticlePortrait() {
       }
     }
 
+    /* Theme lives on <html data-theme>; no attribute = light. */
+    const isDark = () =>
+      document.documentElement.getAttribute('data-theme') === 'dark'
+
+    /* Activate the cloud built for the current theme's ink. If that variant
+       came out empty (extreme photo tones), fall back to any non-empty one. */
+    const applyTheme = () => {
+      if (!variants) return
+      dots = (isDark() ? variants.dark : variants.light) ||
+        variants.dark || variants.light
+    }
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
       DPR = Math.min(2, window.devicePixelRatio || 1)
@@ -74,8 +104,13 @@ export default function ParticlePortrait() {
       CY = H * 0.5
     }
 
-    /* Photo → point cloud: luminance decides density, size and depth. */
-    const build = (img) => {
+    /* Photo → point cloud. `inkDark` picks the tone mapping for the theme's
+       ink: dark mode (light ink) maps luminance directly — bright pixels
+       glow, shadows dissolve. Light mode (dark ink) inverts it — darkness
+       drives density so the cloud reads like a print on paper, never a
+       negative. Six randoms are drawn per cell in both mappings so the two
+       clouds stay aligned for clean theme morphs. */
+    const build = (img, inkDark) => {
       const off = document.createElement('canvas')
       off.width = SAMPLE
       off.height = SAMPLE
@@ -85,32 +120,35 @@ export default function ParticlePortrait() {
       try {
         data = octx.getImageData(0, 0, SAMPLE, SAMPLE).data
       } catch {
-        return false // tainted canvas (CORS) — fall back to the plain photo
+        return null // tainted canvas (CORS) — fall back to the plain photo
       }
 
+      const rnd = mulberry32(0x9e3779b9)
       const out = []
       for (let y = 0; y < SAMPLE; y += STEP) {
         for (let x = 0; x < SAMPLE; x += STEP) {
+          const rKeep = rnd(), rSz = rnd(), rA = rnd()
+          const rFl = rnd(), rPh = rnd(), rT0 = rnd()
           const i = (y * SAMPLE + x) * 4
           const L =
             (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255
-          if (L > 0.965) continue // background / blown highlights
-          const p = Math.pow(clamp((L - 0.02) / 0.93, 0, 1), 1.15)
-          if (Math.random() > 0.07 + 0.93 * p) continue // sparse in shadows
+          const tone = inkDark ? L : 1 - L // what this ink renders densest
+          if (tone > 0.965) continue // background / blown-out extreme
+          const p = Math.pow(clamp((tone - 0.02) / 0.93, 0, 1), 1.15)
+          if (rKeep > 0.07 + 0.93 * p) continue // sparse where the tone fades
           out.push({
             x: x / SAMPLE - 0.5,
             y: y / SAMPLE - 0.5,
-            z: (L - 0.4) * 0.9, // brighter → closer
-            sz: (0.55 + 1.45 * p) * (0.85 + 0.3 * Math.random()),
-            a: clamp(0.1 + 0.9 * p * (0.75 + 0.25 * Math.random()), 0, 1),
-            fl: Math.random() < 0.16,
-            ph: Math.random() * TAU,
-            t0: (x / SAMPLE) * 1.7 + Math.random() * 0.55, // left→right reveal
+            z: (tone - 0.4) * 0.9, // densest tone → closest
+            sz: (0.55 + 1.45 * p) * (0.85 + 0.3 * rSz),
+            a: clamp(0.1 + 0.9 * p * (0.75 + 0.25 * rA), 0, 1),
+            fl: rFl < 0.16,
+            ph: rPh * TAU,
+            t0: (x / SAMPLE) * 1.7 + rT0 * 0.55, // left→right reveal
           })
         }
       }
-      dots = out.length > 0 ? out : null
-      return dots !== null
+      return out.length > 0 ? out : null
     }
 
     const draw = (now) => {
@@ -225,11 +263,13 @@ export default function ParticlePortrait() {
     )
     io.observe(canvas)
 
-    /* Repaint with the new theme's ink when data-theme flips. While the
-       loop is paused (hidden tab / scrolled away) draw one frame now so
-       the canvas never shows the previous theme's ink. */
+    /* Repaint with the new theme's ink (and its tone mapping) when
+       data-theme flips. While the loop is paused (hidden tab / scrolled
+       away) draw one frame now so the canvas never shows the previous
+       theme's rendering. */
     const themeObserver = new MutationObserver(() => {
       readInk()
+      applyTheme()
       if (dots && (REDUCED || !running)) draw(performance.now())
     })
     themeObserver.observe(document.documentElement, {
@@ -244,10 +284,14 @@ export default function ParticlePortrait() {
     const img = new Image()
     img.crossOrigin = 'anonymous' // avatar CDN sends CORS headers
     img.onload = () => {
-      if (!build(img)) {
+      /* Prebuild both ink mappings once — theme switches then swap clouds
+         instead of re-decoding and re-rolling the constellation. */
+      variants = { dark: build(img, true), light: build(img, false) }
+      if (!variants.dark && !variants.light) {
         setFailed(true)
         return
       }
+      applyTheme()
       if (REDUCED) draw(performance.now())
       else start()
     }
