@@ -1,5 +1,4 @@
 import { profile } from '../data/profile'
-import ParticlePortrait from './ParticlePortrait'
 
 export default function Hero() {
   return (
@@ -72,7 +71,11 @@ export default function Hero() {
           </div>
           <div className="hero-visual">
             <div className="portrait-stage">
-              <ParticlePortrait />
+              <img
+                className="portrait-photo"
+                src={profile.avatar}
+                alt={`Portrait of ${profile.name}`}
+              />
             </div>
           </div>
         </div>
